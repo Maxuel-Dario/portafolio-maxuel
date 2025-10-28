@@ -1,0 +1,38 @@
+<div class="info-block interactiva">
+    <h2 class="info-title" [style.color]="colorInicial">{{ titulo }}</h2>
+    
+    <!-- Two-way binding: el usuario escribe su nombre -->
+    <div class="input-group">
+        <label>¿Cómo te llamas?</label>
+        <input 
+            type="text" 
+            [(ngModel)]="nombreUsuario" 
+            placeholder="Escribe tu nombre aquí"
+            class="input-nombre">
+    </div>
+    
+    <!-- Muestra el nombre en tiempo real -->
+    <p class="saludo" *ngIf="nombreUsuario">
+        ¡Hola <strong>{{ nombreUsuario }}</strong>! 👋
+    </p>
+
+    <!-- (input) event: contador de caracteres -->
+    <div class="input-group">
+        <label>📝 Escribe un mensaje</label>
+        <textarea 
+            (input)="contarCaracteres($event)"
+            placeholder="Escribe algo aquí..."
+            class="textarea-mensaje"
+            maxlength="100"></textarea>
+        <p class="contador">
+            Caracteres: <strong>{{ cantidadCaracteres }}</strong> / 100
+        </p>
+    </div>
+    
+    <!-- Botón que envía evento al padre -->
+    <button 
+        (click)="enviarSaludo()" 
+        class="btn-interactivo">
+        Enviar saludo al componente padre
+    </button>
+</div>
