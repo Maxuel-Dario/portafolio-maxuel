@@ -1,62 +1,49 @@
 <!-- Header de la página -->
 <header class="page-header">
     <div class="container">
-        <h1 class="page-title">Mis Cosas Favoritas</h1>
+        <h1 class="page-title">{{ 'mis cosas favoritas' | mayusculas }}</h1>
         <p class="page-subtitle">Lo que me apasiona y disfruto hacer</p>
+        
+        <!-- Botón para mostrar/ocultar contenido (*ngIf) -->
+        <button class="btn-toggle" (click)="toggleContenido()">
+            {{ mostrarContenido ? 'Ocultar' : 'Mostrar' }} Contenido
+        </button>
     </div>
 </header>
-
 <!-- Contenido principal -->
-<section class="section">
+<section class="section" *ngIf="mostrarContenido">
     <div class="container">
         <div class="favoritos-content">
-            <!-- Comida Favorita -->
-            <div class="favorito-block">
+            
+            <!-- *ngFor para iterar los favoritos -->
+            <div *ngFor="let favorito of favoritos" 
+                 class="favorito-block"
+                 [ngClass]="{'destacado': favorito.destacado}"
+                 [ngStyle]="{
+                    'border-left-width': favorito.destacado ? '6px' : '5px'
+                 }">
+                
                 <div class="favorito-header">
-                    <div class="favorito-emoji">🍲</div>
-                    <h2 class="favorito-titulo">Comida Favorita</h2>
+                    <div class="favorito-emoji" 
+                         [ngStyle]="{'font-size': favorito.destacado ? '3.5rem' : '3rem'}">
+                        {{ favorito.emoji }}
+                    </div>
+                    <h2 class="favorito-titulo">{{ favorito.titulo | mayusculas }}</h2>
                 </div>
-                <p class="favorito-texto">
-                    Mi comida favorita es el <strong>Pollo a la plancha</strong>, un plato que me encanta por su sabor único.
-                </p>
-            </div>
 
-            <!-- Actividad -->
-            <div class="favorito-block">
-                <div class="favorito-header">
-                    <div class="favorito-emoji">⚽</div>
-                    <h2 class="favorito-titulo">Actividad</h2>
-                </div>
-                <p class="favorito-texto">
-                    Me gusta mucho jugar <strong>Clash Royale</strong>, un juego de estrategia y también aprender sobre nuevas tecnologías.
+                <!-- Si tiene descripción, mostrarla -->
+                <p class="favorito-texto" *ngIf="favorito.descripcion">
+                    {{ favorito.descripcion }}
                 </p>
-            </div>
 
-            <!-- Pasatiempos -->
-            <div class="favorito-block">
-                <div class="favorito-header">
-                    <div class="favorito-emoji">🎯</div>
-                    <h2 class="favorito-titulo">Pasatiempos</h2>
-                </div>
-                <ul class="pasatiempos-lista">
-                    <li>🎶 Escuchar música</li>
-                    <li>🎮 Jugar videojuegos</li>
-                    <li>📘 Leer y aprender cómo facilitar la forma de programar</li>
-                    <li>🔌 Practicar el programar con ayuda de la IA</li>
+                <!-- Si tiene pasatiempos, mostrar la lista -->
+                <ul class="pasatiempos-lista" *ngIf="favorito.pasatiempos">
+                    <li *ngFor="let pasatiempo of favorito.pasatiempos">
+                        {{ pasatiempo }}
+                    </li>
                 </ul>
             </div>
 
-            <!-- Metas -->
-            <div class="favorito-block destacado">
-                <div class="favorito-header">
-                    <div class="favorito-emoji">🚀</div>
-                    <h2 class="favorito-titulo">Metas</h2>
-                </div>
-                <p class="favorito-texto">
-                    Mis metas son seguir creciendo en el área de <strong>programación e ingeniería</strong>, 
-                    pasar el curso con el queridísimo ING Ivan (no me jale profe 🙏).
-                </p>
-            </div>
         </div>
     </div>
 </section>
