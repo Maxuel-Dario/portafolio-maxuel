@@ -9,11 +9,20 @@
         </p>
     </div>
 </header>
+
 <!-- Sección Información Personal -->
 <section class="section">
     <div class="container">
         <h2 class="section-title">Información Personal</h2>
-        <div class="sobre-mi-content">
+        
+        <!-- Mensaje de carga -->
+        <div class="cargando" *ngIf="cargando">
+            <div class="spinner"></div>
+            <p>Cargando información...</p>
+        </div>
+
+        <!-- Contenido después de cargar -->
+        <div class="sobre-mi-content" *ngIf="!cargando">
             <div class="foto-perfil">
                 <img src="imagen/fotomax.jpg" alt="Maxuel Dario">
             </div>
