@@ -57,3 +57,46 @@
         </div>
     </div>
 </section>
+<!-- Sección interactiva SIMPLE -->
+<section class="section">
+    <div class="container">
+        <div class="info-block interactiva">
+            <h2 class="info-title" [style.color]="colorTitulo">🎨 Sección Interactiva</h2>
+            
+            <!-- Two-way binding: el usuario escribe su nombre -->
+            <div class="input-group">
+                <label>¿Cómo te llamas?</label>
+                <input 
+                    type="text" 
+                    [(ngModel)]="nombreUsuario" 
+                    placeholder="Escribe tu nombre aquí"
+                    class="input-nombre">
+            </div>
+            
+            <!-- Muestra el nombre en tiempo real -->
+            <p class="saludo" *ngIf="nombreUsuario">
+                ¡Hola <strong>{{ nombreUsuario }}</strong>! 👋
+            </p>
+
+            <!-- (input) event: contador de caracteres -->
+            <div class="input-group">
+                <label>📝 Escribe un mensaje</label>
+                <textarea 
+                    (input)="contarCaracteres($event)"
+                    placeholder="Escribe algo aquí..."
+                    class="textarea-mensaje"
+                    maxlength="100"></textarea>
+                <p class="contador">
+                    Caracteres: <strong>{{ cantidadCaracteres }}</strong> / 100
+                </p>
+            </div>
+            
+            <!-- Event binding: botón que cambia el color -->
+            <button 
+                (click)="cambiarColor()" 
+                class="btn-interactivo">
+                Cambiar color del título
+            </button>
+        </div>
+    </div>
+</section>
