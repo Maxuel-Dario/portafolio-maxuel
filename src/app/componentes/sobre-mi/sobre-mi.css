@@ -1,0 +1,114 @@
+
+/* Página "Más sobre mí" */
+.mas-sobre-mi {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.info-block {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.info-title {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.info-text {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.info-text strong {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Grid de imágenes */
+.imagenes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.imagen-item {
+    text-align: center;
+}
+
+.imagen-item img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.imagen-item img:hover {
+    transform: scale(1.05);
+}
+
+.imagen-caption {
+    margin-top: 0.8rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* Imagen destacada */
+.imagen-destacada {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.imagen-destacada img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* Cards de estudios */
+.estudios-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.estudio-card {
+    background-color: var(--bg-light);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.estudio-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.estudio-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.estudio-card h3 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.estudio-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
